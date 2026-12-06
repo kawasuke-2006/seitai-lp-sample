@@ -1,0 +1,1405 @@
+/* ==========================================================
+   整体院 ゆうなぎ  LP スタイル
+   ----------------------------------------------------------
+   デザインの考え方
+   - テーマは「仕事帰りの夕方」。夕暮れの紺と、灯りの橙が基本の色。
+   - ファーストビューは紺の背景に、窓のようなアーチ形の写真。
+   - 30〜50代が読みやすいよう、本文は UD フォントで少し大きめ。
+   - スマホ表示を基本にして、画面が広いときだけ min-width で調整。
+   ========================================================== */
+
+/* ---------- 色・フォントなどの共通設定 ---------- */
+:root {
+  --navy: #22314a;          /* 夕暮れの紺（見出し・濃い背景） */
+  --navy-deep: #18243a;
+  --blue-gray: #5d6d80;     /* 補助の文字色 */
+  --sand: #f6f1e8;          /* 砂色（背景） */
+  --sand-dark: #e7ddcc;
+  --white: #ffffff;
+  --lamp: #b45d1e;          /* 灯りの橙（予約ボタン・強調） */
+  --lamp-dark: #974c16;
+  --lamp-light: #f7e5d1;
+  --line: #ddd3c3;
+  --text: #2d3340;
+
+  --font-heading: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --font-body: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+
+  --header-height: 60px;
+  --radius: 10px;
+}
+
+/* ---------- リセット・基本 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sp-only {
+  display: inline;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- レイアウト ---------- */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container--narrow {
+  max-width: 760px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section__head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+}
+
+/* 見出しの下の短い線（夕凪の水平線） */
+.section__title::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin: 16px auto 0;
+  border-radius: 2px;
+  background: var(--lamp);
+}
+
+.section__sub {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--blue-gray);
+}
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 12px 36px;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: center;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible,
+.faq__q:focus-visible,
+.nav__list a:focus-visible,
+.logo:focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 3px;
+}
+
+.btn--lamp {
+  border-color: var(--lamp);
+  background: var(--lamp);
+}
+
+.btn--lamp:hover {
+  border-color: var(--lamp-dark);
+  background: var(--lamp-dark);
+}
+
+.btn--outline {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.btn--outline:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn--small {
+  min-height: 40px;
+  padding: 6px 20px;
+  font-size: 14px;
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ---------- ヘッダー ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-height);
+  color: var(--white);
+  background: rgba(34, 49, 74, 0);
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+/* スクロールしたら砂色の背景に切り替え（JS で付与） */
+.header.is-scrolled {
+  color: var(--navy);
+  background: rgba(246, 241, 232, 0.94);
+  box-shadow: 0 1px 0 var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.logo__sub {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.logo__main {
+  font-size: 21px;
+  letter-spacing: 0.12em;
+}
+
+/* スマホではナビとヘッダーのボタンを隠す（下の固定ボタンを使う） */
+.nav,
+.header__btn {
+  display: none;
+}
+
+/* ---------- 1. ファーストビュー ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--header-height);
+  color: var(--white);
+  /* 夕暮れの空：上は紺、下に向かってほんのり灯りの色 */
+  background:
+    radial-gradient(120% 60% at 50% 100%, rgba(214, 140, 80, 0.35), transparent 70%),
+    linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 60%, #2f3f58 100%);
+}
+
+/* 水平線（夕凪の海）を思わせる細い線を数本 */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: repeating-linear-gradient(180deg, transparent 0 15px, rgba(255, 255, 255, 0.07) 15px 16px);
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px 64px;
+}
+
+.hero__place {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 2px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 29px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  margin-bottom: 18px;
+}
+
+.hero__title span {
+  display: block;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: heroIn 1.1s ease forwards;
+}
+
+.hero__title span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+@keyframes heroIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__lead {
+  font-size: 15px;
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 28px;
+}
+
+.hero__actions .btn {
+  width: 100%;
+}
+
+/* 今日の受付時間（JS で表示） */
+.today {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.today[hidden] {
+  display: none;
+}
+
+.today::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f0a85f;
+  box-shadow: 0 0 0 4px rgba(240, 168, 95, 0.25);
+}
+
+.today.is-closed::before {
+  background: #9aa6b5;
+  box-shadow: none;
+}
+
+/* 窓のようなアーチ形の写真 */
+.hero__photo {
+  position: relative;
+  order: -1;
+  width: 100%;
+  min-height: 0;
+  margin: 0 0 28px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 180px 180px 12px 12px;
+  border: 5px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero__photo img,
+.flow__photo img,
+.greeting__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__photo img {
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+
+/* ---------- 2. こんなお悩みに ---------- */
+.worry {
+  background: var(--white);
+}
+
+.worry__list {
+  display: grid;
+  gap: 10px;
+}
+
+.worry__list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 14px 16px 14px 50px;
+  border-radius: var(--radius);
+  background: var(--sand);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* チェックの印 */
+.worry__list li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: var(--navy);
+}
+
+.worry__list li::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 23px;
+  width: 8px;
+  height: 5px;
+  margin-top: -4px;
+  border-left: 2px solid var(--white);
+  border-bottom: 2px solid var(--white);
+  transform: rotate(-45deg);
+}
+
+.worry__answer {
+  position: relative;
+  margin-top: 40px;
+  padding-top: 36px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 2;
+  color: var(--navy);
+}
+
+/* 下向きの三角 */
+.worry__answer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -16px;
+  border-style: solid;
+  border-width: 14px 16px 0;
+  border-color: var(--lamp-light) transparent transparent;
+}
+
+/* ---------- 3. 大切にしていること ---------- */
+.point__list {
+  display: grid;
+  gap: 16px;
+}
+
+.point__card {
+  position: relative;
+  padding: 32px 24px 28px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.point__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--lamp-light);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--lamp-dark);
+}
+
+.point__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.point__card p:last-child {
+  font-size: 15px;
+  color: var(--blue-gray);
+}
+
+/* ---------- 4. 施術の流れ ---------- */
+.flow {
+  background: var(--white);
+}
+
+.flow__body {
+  display: grid;
+  gap: 40px;
+}
+
+.flow__photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: 3 / 2;
+}
+
+.flow__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flow__list {
+  position: relative;
+}
+
+/* ステップをつなぐ縦線 */
+.flow__list::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 19px;
+  width: 2px;
+  background: var(--sand-dark);
+}
+
+.flow__item {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding-bottom: 28px;
+}
+
+.flow__item:last-child {
+  padding-bottom: 0;
+}
+
+.flow__step {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--navy);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--white);
+}
+
+.flow__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 5px 0 6px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--navy);
+}
+
+.flow__title span {
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--sand);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--blue-gray);
+}
+
+.flow__item p:last-child {
+  font-size: 15px;
+  color: var(--blue-gray);
+}
+
+/* ---------- 5. メニューと料金 ---------- */
+.menu__first {
+  position: relative;
+  margin-bottom: 32px;
+  padding: 28px 20px 24px;
+  border: 2px solid var(--lamp);
+  border-radius: var(--radius);
+  background: var(--white);
+  text-align: center;
+}
+
+.menu__first-label {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--lamp);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.menu__first-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--navy);
+}
+
+.menu__first-name span {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--blue-gray);
+}
+
+.menu__first-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.menu__first-price s {
+  font-size: 15px;
+  color: var(--blue-gray);
+}
+
+.menu__first-price strong {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  letter-spacing: 0.04em;
+  color: var(--lamp-dark);
+}
+
+.menu__list {
+  border-top: 2px solid var(--navy);
+}
+
+.menu__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.menu__item dt {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.menu__item dt span {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--blue-gray);
+}
+
+.menu__item dd {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--navy);
+}
+
+.menu__note {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--blue-gray);
+}
+
+/* ---------- 6. 院長のあいさつ ---------- */
+.greeting {
+  background: var(--white);
+}
+
+.greeting__body {
+  display: grid;
+  gap: 36px;
+}
+
+.greeting__photo {
+  position: relative;
+  overflow: hidden;
+  width: 72%;
+  max-width: 320px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 12px 12px;
+}
+
+.greeting__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.greeting__text .section__title {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.greeting__text p {
+  font-size: 15px;
+  line-height: 2;
+}
+
+.greeting__text p + p {
+  margin-top: 1em;
+}
+
+.greeting__name {
+  text-align: right;
+  font-size: 13px !important;
+  color: var(--blue-gray);
+}
+
+.greeting__name strong {
+  margin-left: 12px;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+}
+
+/* ---------- 7. よくある質問 ---------- */
+.faq__list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq__item {
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.faq__q {
+  position: relative;
+  display: block;
+  padding: 18px 52px 18px 52px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.7;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius);
+}
+
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+/* 「Q」の印 */
+.faq__q::before {
+  content: "Q";
+  position: absolute;
+  top: 17px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* 開閉の矢印 */
+.faq__q::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  width: 9px;
+  height: 9px;
+  margin-top: -7px;
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+
+.faq__item[open] .faq__q::after {
+  margin-top: -2px;
+  transform: rotate(-135deg);
+}
+
+.faq__a p {
+  position: relative;
+  margin: 0 16px;
+  padding: 16px 4px 20px 36px;
+  border-top: 1px dashed var(--line);
+  font-size: 15px;
+  color: var(--blue-gray);
+}
+
+.faq__a p::before {
+  content: "A";
+  position: absolute;
+  top: 16px;
+  left: 4px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--lamp);
+}
+
+/* ---------- 8. アクセス・受付時間 ---------- */
+.access {
+  background: var(--white);
+}
+
+.access__body {
+  display: grid;
+  gap: 36px;
+}
+
+.access__left {
+  display: grid;
+  gap: 24px;
+}
+
+/* 受付時間の表 */
+.schedule__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+  text-align: center;
+}
+
+.schedule__table th,
+.schedule__table td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.schedule__table thead th {
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.schedule__table thead th:first-child {
+  border-radius: 8px 0 0 0;
+}
+
+.schedule__table thead th:last-child {
+  border-radius: 0 8px 0 0;
+}
+
+.schedule__table tr > :first-child {
+  width: 34%;
+  font-size: 12px;
+}
+
+.schedule__table tbody th {
+  font-weight: 400;
+  color: var(--text);
+}
+
+.schedule__table td {
+  color: var(--navy);
+}
+
+/* 夜の時間帯をほんのり灯りの色に */
+.schedule__night th,
+.schedule__night td {
+  background: var(--lamp-light);
+}
+
+.schedule__night td {
+  color: var(--lamp-dark);
+}
+
+/* 今日の列（JS で付与） */
+.schedule__table .is-today {
+  box-shadow: inset 2px 0 0 var(--lamp), inset -2px 0 0 var(--lamp);
+  font-weight: 700;
+}
+
+.schedule__table thead .is-today {
+  background: var(--lamp);
+}
+
+.schedule__note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--blue-gray);
+}
+
+/* 仮の地図 */
+.access__map {
+  border-radius: var(--radius);
+  background: var(--sand);
+  padding: 12px 12px 8px;
+  text-align: center;
+}
+
+.access__map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map__road {
+  stroke: var(--white);
+  stroke-width: 10;
+  fill: none;
+}
+
+.map__road--main {
+  stroke-width: 16;
+}
+
+.map__rail {
+  stroke: var(--blue-gray);
+  stroke-width: 3;
+  stroke-dasharray: 8 5;
+}
+
+.map__station {
+  fill: var(--navy);
+}
+
+.map__route {
+  fill: none;
+  stroke: var(--lamp);
+  stroke-width: 3;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+
+.map__pin {
+  fill: var(--lamp);
+}
+
+.map__label {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.map__label--light {
+  fill: var(--white);
+}
+
+.access__map small {
+  font-size: 11px;
+  color: var(--blue-gray);
+}
+
+.access__row {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.access__row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.access__row dt {
+  flex-shrink: 0;
+  width: 5em;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.access__small {
+  font-size: 13px;
+  color: var(--blue-gray);
+}
+
+/* ---------- 9. 予約・相談 ---------- */
+.reserve {
+  background:
+    radial-gradient(120% 70% at 50% 100%, rgba(214, 140, 80, 0.3), transparent 70%),
+    var(--navy);
+}
+
+.reserve__box {
+  padding: 48px 20px 36px;
+  border-radius: 16px;
+  background: var(--sand);
+  text-align: center;
+}
+
+.reserve__lead {
+  margin: 24px 0 28px;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.reserve__btns {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.reserve__tel-label {
+  font-size: 13px;
+}
+
+.reserve__tel {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+
+.reserve__note {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--blue-gray);
+}
+
+/* ---------- 10. フッター ---------- */
+.footer {
+  /* 下はスマホの固定ボタンに隠れないよう、ボタンの高さ分も足す */
+  padding: 48px 0 calc(28px + 76px);
+  text-align: center;
+  background: var(--navy-deep);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.logo--footer {
+  justify-content: center;
+  margin-bottom: 10px;
+  color: var(--white);
+}
+
+.footer__address {
+  font-size: 13px;
+}
+
+.footer__disclaimer {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.footer__copy {
+  margin-top: 24px;
+  font-size: 12px;
+}
+
+.footer__sample {
+  margin-top: 4px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- スマホ用 固定ボタン ---------- */
+.fixed-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(246, 241, 232, 0.95);
+  box-shadow: 0 -1px 0 var(--line);
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+}
+
+/* ファーストビューを過ぎたら表示（JS で付与） */
+.fixed-cta.is-show {
+  transform: translateY(0);
+}
+
+/* JS が使えない環境では常に表示 */
+.no-js .fixed-cta {
+  transform: none;
+}
+
+/* ---------- スクロールでふわっと表示 ---------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.point__list .fade-in:nth-child(2) { transition-delay: 0.12s; }
+.point__list .fade-in:nth-child(3) { transition-delay: 0.24s; }
+
+.no-js .fade-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 動きを減らす設定の人にはアニメーションを止める */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-in,
+  .hero__title span {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ==========================================================
+   タブレット以上（768px〜）
+   ========================================================== */
+@media (min-width: 768px) {
+  :root {
+    --header-height: 72px;
+  }
+
+  body {
+    font-size: 17px;
+  }
+
+  .footer {
+    padding-bottom: 32px;
+  }
+
+  .sp-only {
+    display: none;
+  }
+
+  .section {
+    padding: 112px 0;
+  }
+
+  .section__head {
+    margin-bottom: 56px;
+  }
+
+  .section__title {
+    font-size: 30px;
+  }
+
+  .header__inner {
+    padding: 0 32px;
+  }
+
+  .header__btn {
+    display: inline-flex;
+  }
+
+  .logo__main {
+    font-size: 24px;
+  }
+
+  /* ファーストビュー：左に文字、右にアーチ写真 */
+  .hero__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+    padding: 56px 32px 96px;
+  }
+
+  .hero__text {
+    flex: 1;
+  }
+
+  .hero__title {
+    font-size: clamp(32px, 4.2vw, 48px);
+  }
+
+  .hero__lead {
+    font-size: 17px;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  .hero__actions .btn {
+    width: auto;
+  }
+
+  .today {
+    margin-top: 0;
+  }
+
+  .hero__photo {
+    order: 0;
+    flex: 0 0 40%;
+    max-width: 440px;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px 12px 12px;
+    border-width: 6px;
+  }
+
+  /* 固定ボタンはスマホだけ */
+  .fixed-cta {
+    display: none;
+  }
+
+  /* お悩み：2列 */
+  .worry__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .worry__answer {
+    font-size: 20px;
+  }
+
+  /* 大切にしていること：3列 */
+  .point__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .point__card {
+    padding: 40px 28px 36px;
+  }
+
+  /* 施術の流れ：写真と手順を横並び */
+  .flow__body {
+    grid-template-columns: 5fr 7fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .flow__photo {
+    position: sticky;
+    top: calc(var(--header-height) + 32px);
+    aspect-ratio: 4 / 5;
+  }
+
+  .flow__item {
+    padding-bottom: 36px;
+  }
+
+  /* メニュー */
+  .menu__first {
+    padding: 36px 32px 28px;
+  }
+
+  .menu__item {
+    padding: 22px 8px;
+  }
+
+  .menu__item dt {
+    font-size: 17px;
+  }
+
+  .menu__item dd {
+    font-size: 22px;
+  }
+
+  /* 院長のあいさつ：写真と文を横並び */
+  .greeting__body {
+    grid-template-columns: 4fr 7fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .greeting__photo {
+    width: 100%;
+  }
+
+  .greeting__text .section__title {
+    text-align: left;
+  }
+
+  .greeting__text .section__title::after {
+    margin-left: 0;
+  }
+
+  .greeting__text p {
+    font-size: 16px;
+  }
+
+  /* FAQ */
+  .faq__q {
+    padding: 22px 56px;
+    font-size: 16px;
+  }
+
+  .faq__q::before {
+    top: 22px;
+    left: 18px;
+  }
+
+  .faq__a p {
+    margin: 0 20px;
+    padding-left: 36px;
+    font-size: 16px;
+  }
+
+  /* アクセス：左に受付時間と地図、右に情報 */
+  .access__body {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .schedule__table {
+    font-size: 15px;
+  }
+
+  .schedule__table tr > :first-child {
+    font-size: 13px;
+  }
+
+  .reserve__box {
+    padding: 64px 48px 48px;
+  }
+
+  .reserve__lead {
+    font-size: 16px;
+  }
+}
+
+/* ==========================================================
+   PC（1024px〜）
+   ========================================================== */
+@media (min-width: 1024px) {
+  .nav {
+    display: block;
+  }
+
+  .nav__list {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  .nav__list a {
+    position: relative;
+    padding: 4px 0;
+  }
+
+  .nav__list a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: var(--lamp);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s;
+  }
+
+  .nav__list a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .hero__inner {
+    min-height: min(720px, calc(100vh - var(--header-height)));
+    padding-top: 32px;
+    padding-bottom: 88px;
+  }
+}
